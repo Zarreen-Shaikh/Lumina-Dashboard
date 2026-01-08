@@ -1,0 +1,59 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Lumina Focus</title>
+    <link rel="stylesheet" href="style.css">
+    <link href="https://fonts.googleapis.com/css2?family=Quicksand:wght@400;600;700&display=swap" rel="stylesheet">
+</head>
+<body>
+    <div class="bg-shape shape-1"></div>
+    <div class="bg-shape shape-2"></div>
+    
+    <main class="glass-card">
+        <header>
+            <h1 id="greeting">Hello, User</h1>
+            <p class="subtitle">Let's be productive today ✨</p>
+        </header>
+
+        <div class="grid-container">
+            <div class="panel timer-panel">
+                <div class="timer-header">
+                    <h2>Focus Session</h2>
+                    <span class="icon">⏳</span>
+                </div>
+                
+                <div class="timer-wrapper">
+                    <input type="number" id="minutes-input" value="25" min="1" max="120">
+                    <span class="colon">:</span>
+                    <span id="seconds-display">00</span>
+                </div>
+                <p class="timer-label">minutes</p>
+
+                <div class="controls">
+                    <button id="start-btn" class="btn btn-primary">Start Focus</button>
+                    <button id="reset-btn" class="btn btn-secondary">Reset</button>
+                </div>
+            </div>
+
+            <div class="panel task-panel">
+                <div class="timer-header">
+                    <h2>My Tasks</h2>
+                    <span class="icon">📝</span>
+                </div>
+                
+                <div class="input-row">
+                    <input type="text" id="task-input" placeholder="Add a new goal...">
+                    <button id="add-btn" class="btn-circle">+</button>
+                </div>
+                
+                <ul id="task-list">
+                    </ul>
+            </div>
+        </div>
+    </main>
+
+    <script src="script.js"></script>
+</body>
+</html>

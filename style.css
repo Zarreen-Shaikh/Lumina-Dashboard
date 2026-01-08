@@ -1,0 +1,176 @@
+:root {
+    --bg-gradient: linear-gradient(135deg, #fdfbfb 0%, #ebedee 100%);
+    --primary: #9b7fe6; /* Soft Purple */
+    --primary-hover: #8165cc;
+    --text-main: #4a4a4a;
+    --text-light: #888;
+    --glass: rgba(255, 255, 255, 0.7);
+    --shadow: 0 10px 40px rgba(0, 0, 0, 0.05);
+    --font: 'Quicksand', sans-serif;
+}
+
+* { margin: 0; padding: 0; box-sizing: border-box; }
+
+body {
+    background: #f3f4f6;
+    font-family: var(--font);
+    color: var(--text-main);
+    height: 100vh;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    overflow: hidden;
+    position: relative;
+}
+
+/* Cute Abstract Background Shapes */
+.bg-shape {
+    position: absolute;
+    border-radius: 50%;
+    filter: blur(80px);
+    z-index: -1;
+    opacity: 0.6;
+}
+.shape-1 {
+    width: 400px; height: 400px;
+    background: #ffdde1; /* Soft Pink */
+    top: -50px; left: -50px;
+}
+.shape-2 {
+    width: 300px; height: 300px;
+    background: #e0c3fc; /* Soft Lavender */
+    bottom: -50px; right: -50px;
+}
+
+/* Main Container */
+.glass-card {
+    background: var(--glass);
+    backdrop-filter: blur(20px);
+    -webkit-backdrop-filter: blur(20px);
+    border-radius: 30px;
+    border: 1px solid rgba(255, 255, 255, 0.8);
+    padding: 2.5rem;
+    width: 90%;
+    max-width: 750px;
+    box-shadow: var(--shadow);
+    text-align: center;
+}
+
+header h1 { font-size: 2rem; font-weight: 700; color: #2d2d2d; }
+.subtitle { color: var(--text-light); font-weight: 600; margin-bottom: 2rem; }
+
+.grid-container {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 2rem;
+}
+
+.panel {
+    background: rgba(255,255,255,0.5);
+    padding: 1.5rem;
+    border-radius: 20px;
+    border: 1px solid rgba(255,255,255,0.6);
+}
+
+.timer-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 1rem;
+}
+.timer-header h2 { font-size: 1.1rem; font-weight: 700; }
+
+/* Timer Specifics */
+.timer-wrapper {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    font-size: 3.5rem;
+    font-weight: 700;
+    color: var(--primary);
+    margin: 10px 0;
+}
+
+/* Input styling to look like text */
+#minutes-input {
+    width: 80px;
+    border: none;
+    background: transparent;
+    font-family: var(--font);
+    font-size: 3.5rem;
+    font-weight: 700;
+    color: var(--primary);
+    text-align: right;
+    outline: none;
+    border-bottom: 2px solid transparent;
+    transition: border 0.3s;
+}
+#minutes-input:focus { border-bottom: 2px solid var(--primary); }
+
+.timer-label { font-size: 0.9rem; color: var(--text-light); margin-bottom: 1.5rem; }
+
+/* Buttons */
+.btn {
+    padding: 10px 24px;
+    border-radius: 50px; /* Fully rounded for cuteness */
+    border: none;
+    font-weight: 700;
+    cursor: pointer;
+    font-family: var(--font);
+    transition: transform 0.2s;
+}
+.btn:active { transform: scale(0.95); }
+
+.btn-primary {
+    background: var(--primary);
+    color: white;
+    box-shadow: 0 4px 15px rgba(155, 127, 230, 0.3);
+}
+.btn-secondary {
+    background: transparent;
+    color: var(--text-light);
+}
+
+/* Task List Styling */
+.input-row { display: flex; gap: 10px; margin-bottom: 1rem; }
+#task-input {
+    flex: 1;
+    padding: 10px 15px;
+    border-radius: 15px;
+    border: 1px solid #eee;
+    background: white;
+    outline: none;
+    font-family: var(--font);
+}
+.btn-circle {
+    width: 40px; height: 40px;
+    border-radius: 50%;
+    border: none;
+    background: var(--primary);
+    color: white;
+    font-size: 1.2rem;
+    cursor: pointer;
+    display: flex; align-items: center; justify-content: center;
+}
+
+ul { list-style: none; text-align: left; max-height: 200px; overflow-y: auto; }
+li {
+    background: white;
+    margin-bottom: 8px;
+    padding: 10px 15px;
+    border-radius: 12px;
+    font-size: 0.9rem;
+    display: flex;
+    justify-content: space-between;
+    box-shadow: 0 2px 5px rgba(0,0,0,0.02);
+    animation: slideIn 0.3s ease;
+}
+.delete-task { color: #ffadad; cursor: pointer; font-weight: bold; }
+
+@keyframes slideIn { from { opacity: 0; transform: translateY(5px); } to { opacity: 1; transform: 0; } }
+
+/* Mobile */
+@media (max-width: 650px) {
+    .grid-container { grid-template-columns: 1fr; }
+    .glass-card { padding: 1.5rem; }
+}
